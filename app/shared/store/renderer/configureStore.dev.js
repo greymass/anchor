@@ -8,6 +8,7 @@ import rootReducer from '../../reducers';
 import persistConfig from '../shared/persist';
 import logger from '../shared/logger';
 import { electronEnhancer } from './electronEnhancer';
+import { followLanguageSetting } from '../../i18n';
 
 const history = createHashHistory();
 
@@ -43,6 +44,7 @@ const configureStore = (initialState) => {
   const persistedReducer = persistReducer(persistConfig, rootReducer);
   const store = createStore(persistedReducer, initialState, enhancer);
   const persistor = persistStore(store);
+  followLanguageSetting(store);
   window.persistor = persistor;
   if (module.hot) {
     module.hot.accept('../../reducers', () =>

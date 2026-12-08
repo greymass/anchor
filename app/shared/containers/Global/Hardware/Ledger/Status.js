@@ -66,9 +66,9 @@ class GlobalHardwareLedgerStatus extends Component<Props> {
       return false;
     }
     // Determine icon color
+    // Waiting for a device is a resting state that can last for the whole session, so
+    // it gets a static icon: an endless spinner here kept the window repainting.
     let color = 'grey';
-    let icon = 'usb';
-    let loading = false;
     switch (status) {
       case 'connected':
         color = 'green';
@@ -76,8 +76,6 @@ class GlobalHardwareLedgerStatus extends Component<Props> {
       case 'awaiting_application':
       case 'awaiting_connection':
         color = 'yellow';
-        loading = true;
-        icon = 'circle notched';
         break;
       default:
         // no default
@@ -90,8 +88,7 @@ class GlobalHardwareLedgerStatus extends Component<Props> {
             <Icon
               circular
               color={color}
-              loading={loading}
-              name={icon}
+              name="usb"
               style={{ margin: 0 }}
             />
           </Menu.Item>

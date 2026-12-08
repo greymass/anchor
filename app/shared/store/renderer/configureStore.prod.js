@@ -9,6 +9,7 @@ import thunk from 'redux-thunk';
 import rootReducer from '../../reducers';
 import persistConfig from '../shared/persist';
 import { electronEnhancer } from './electronEnhancer';
+import { followLanguageSetting } from '../../i18n';
 
 const history = createHashHistory();
 
@@ -23,6 +24,7 @@ function configureStore(initialState) {
   const persistedReducer = persistReducer(persistConfig, rootReducer);
   const store = createStore(persistedReducer, initialState, enhancer);
   const persistor = persistStore(store);
+  followLanguageSetting(store);
   return { store, persistor };
 }
 
